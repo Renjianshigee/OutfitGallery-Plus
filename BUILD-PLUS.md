@@ -1,0 +1,8 @@
+# Unofficial Gallery Plus 1.1 CN · 2026-12-26
+Upstream nagyosamu2-oss/OutfitGallery c89d4f4edf80319f393a33a1e94b9ce58d74dec2, 2.6.10. See plus/LICENSE, plus/LICENSES and plus/THIRD_PARTY.md.
+Build in a short, writable directory on Windows x64 with VS 2022 Build Tools 17.14, MSVC v143, Windows SDK 22621, CMake and Ninja. Run build.cmd OutfitGallery there. The output is b/bin/OutfitGallery.dll. Copy it to SKSE/Plugins in a separate override with the original package notices and the runtime PlusSlots.tsv. Run load.cmd to verify native loading without starting the game.
+The wrapper compiles DirectXTK components used by the plugin and builds the bundled source dependencies locally. Installation targets are disabled. This build uses the extracted CommonLibSSE-NG 10.1.0 with Valve OpenVR 2.12.14 headers and import library, DirectXMath apr2025, DirectXTK oct2025, spdlog 1.16.0 with bundled fmt, nlohmann/json 3.12.0 and rapidcsv 8.90. Build logs go to config.log and build.log.
+Game changes are in plus/src/GalleryPlus.h, main.cpp, RandomTryOn.inc, ClothingEditorUI.inc, ClothingModelGridUI.inc, ClothingNameSearch.h and TryOnCustomization.inc. They add source aliases, cross-plugin slot and name filters, paginated results and item favorites. No change to the runtime hook checks or equipment data.
+
+Changes in 1.1 include PlusScope.h, ClothingEditorState.h and Localization.inc for persistent plugin lists, filtering and two localization hints. Install the built DLL alongside the runtime docs and optional PlusSlots.tsv. The separate full translation is not required to build or load this library.
+
